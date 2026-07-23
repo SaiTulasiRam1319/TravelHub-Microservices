@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>IRCTC Ticket Booking</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    width:450px;
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+h2{
+    text-align:center;
+    color:#2c3e50;
+    margin-bottom:20px;
+}
+
+.form-group{
+    margin-bottom:15px;
+}
+
+label{
+    display:block;
+    margin-bottom:5px;
+    font-weight:bold;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#007bff;
+    color:white;
+    border:none;
+    border-radius:5px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0056b3;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h2>IRCTC Ticket Booking</h2>
+    
+    <h2 th:text="${sucMsg}" style="color:green"></h2>
+	 <h2 th:text="${errMsg}" style="color:red"></h2>
+
+    <form th:action="@{/book}" th:object="${b}" method="post">
+
+        <div class="form-group">
+            <label>Name</label>
+            <input type="text" th:field="*{name}" placeholder="Enter Name">
+        </div>
+
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" th:field="*{email}" placeholder="Enter Email">
+        </div>
+
+        <div class="form-group">
+            <label>From</label>
+            <input type="text" th:field="*{from}" placeholder="Source Station">
+        </div>
+
+        <div class="form-group">
+            <label>To</label>
+            <input type="text" th:field="*{to}" placeholder="Destination Station">
+        </div>
+
+        <div class="form-group">
+            <label>Date Of Journey</label>
+            <input type="date" th:field="*{doj}">
+        </div>
+
+        <div class="form-group">
+            <label>Train Number</label>
+            <input type="text" th:field="*{trainNum}" placeholder="Train Number">
+        </div>
+
+       <div style="display:flex; gap:10px;"> 
+       <button type="submit"> Book Ticket </button> 
+       <a th:href="@{/tickets}" style="width:100%; text-decoration:none;"> 
+       <button type="button" style="background:green;"> View Tickets </button>
+        </a> 
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>
+

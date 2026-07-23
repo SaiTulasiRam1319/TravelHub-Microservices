@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>View Tickets</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background-color:#f4f4f4;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    width:90%;
+    margin:auto;
+}
+
+h2{
+    text-align:center;
+    color:#333;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    box-shadow:0 2px 8px rgba(0,0,0,0.2);
+}
+
+th{
+    background:#007bff;
+    color:white;
+    padding:12px;
+}
+
+td{
+    padding:10px;
+    text-align:center;
+    border-bottom:1px solid #ddd;
+}
+
+tr:hover{
+    background:#f1f1f1;
+}
+
+.book-btn{
+    display:inline-block;
+    margin-top:20px;
+    padding:10px 20px;
+    background:green;
+    color:white;
+    text-decoration:none;
+    border-radius:5px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Booked Tickets</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Ticket No</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>From</th>
+                <th>To</th>
+                <th>Train No</th>
+                <th>Date Of Journey</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="ticket : ${tickets}">
+                <td th:text="${ticket.ticketNum}"></td>
+                <td th:text="${ticket.name}"></td>
+                <td th:text="${ticket.email}"></td>
+                <td th:text="${ticket.from}"></td>
+                <td th:text="${ticket.to}"></td>
+                <td th:text="${ticket.trainNum}"></td>
+                <td th:text="${ticket.doj}"></td>
+                <td th:text="${ticket.status}"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a th:href="@{/bookTicket}" class="book-btn">
+        Book New Ticket
+    </a>
+
+</div>
+
+</body>
+</html>
+
